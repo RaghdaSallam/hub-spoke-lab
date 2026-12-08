@@ -14,6 +14,7 @@ module "spoke" {
   source   = "./modules/spoke"
   for_each = var.spokes
 
+  enable_nsg          = each.value.enable_nsg
   name                = each.key
   suffix              = local.suffix
   address_space       = each.value.address_space
