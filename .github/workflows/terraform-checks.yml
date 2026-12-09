@@ -13,16 +13,26 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Check out the code
+        uses: actions/checkout@v7
 
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.1
 
-      - name: Terraform Init
+      - name: Terraform fmt
+        run: terraform fmt -recursive
+        working-directory: ./modules
+ 
+
+      - name: Terraform init
         run: terraform init -backend=false
+        working-directory: ./modules
+ 
 
-      - name: Terraform Validate
+      - name: Terraform validate
         run: terraform validate
+        working-directory: ./modules
+ 
